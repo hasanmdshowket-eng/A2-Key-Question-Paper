@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2 Key Reading & Writing | AI Tutor Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Enforcing Times New Roman globally for the academic requirement */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .phone-screen {
+            background: #fff;
+            border: 8px solid #333;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sign-board {
+            background: #fef08a;
+            border: 4px solid #854d0e;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+
+        .hint-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        
+        .hint-box.open {
+            max-height: 200px; /* Arbitrary large number to allow content to show */
+            padding: 1rem;
+        }
+
+        .ai-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20 text-lg">
+
+    <!-- Header -->
+    <header class="ai-gradient text-white py-8 px-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">A2 Key Reading and Writing</h1>
+                <p class="text-indigo-100 text-xl">Interactive Sample Test with AI Tutor</p>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 bg-white/20 px-4 py-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span class="font-semibold tracking-wider">AI ASSISTED</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 mt-8 space-y-12">
+        
+        <!-- Instructions -->
+        <div class="glass-panel p-6 rounded-2xl border-l-4 border-indigo-500">
+            <h2 class="text-2xl font-bold text-indigo-900 mb-2">Instructions to Candidates</h2>
+            <ul class="list-disc list-inside space-y-1 text-slate-700">
+                <li>Read the instructions for each part of the paper carefully.</li>
+                <li>Answer all the questions.</li>
+                <li>If you get stuck, click the <strong>Ask AI Tutor</strong> button for a guided hint!</li>
+            </ul>
+        </div>
+
+        <!-- PART 1 -->
+        <section class="glass-panel p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-end mb-6 border-b pb-4">
+                <h2 class="text-3xl font-bold text-slate-800">Part 1</h2>
+                <span class="text-slate-500 font-semibold">Questions 1 - 6</span>
+            </div>
+            <p class="mb-6 font-semibold italic">For each question, choose the correct answer.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Q1 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-1">
+                    <div class="sign-board mb-4">
+                        <div class="text-xl mb-2">For Sale</div>
+                        <div class="text-2xl mb-2">Women's bicycle (small)</div>
+                        <div class="font-normal">11 years old - needs new tyres<br>Phone Debbie - 0794587454</div>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q1" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>A) The bicycle that's for sale was built for a child.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q1" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>B) Some parts of the bicycle must be changed.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q1" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>C) Debbie is selling the bike because she's too big for it now.</span>
+                        </label>
+                    </div>
+                    <button onclick="toggleHint(1)" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Ask AI Tutor</span>
+                    </button>
+                    <div id="hint-1" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-2">
+                    <div class="phone-screen mb-4 font-sans text-sm">
+                        <p><strong>Hi Ben</strong></p>
+                        <p>I've booked concert tickets for both of us online. Can you give me the money this afternoon when I see you?</p>
+                        <p><strong>Tim</strong></p>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q2" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>A) Tim thinks Ben should look on the concert website.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q2" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>B) Tim hopes that Ben will be able to come with him.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q2" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>C) Tim wants to know if Ben can pay him back today.</span>
+                        </label>
+                    </div>
+                    <button onclick="toggleHint(2)" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Ask AI Tutor</span>
+                    </button>
+                    <div id="hint-2" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-3">
+                    <div class="border-8 border-gray-400 p-4 text-center bg-white mb-4 shadow-sm">
+                        <h3 class="text-3xl font-black tracking-widest uppercase mb-2">Adventure Park</h3>
+                        <p class="text-xl">Half-price tickets for groups of 12 or more</p>
+                        <p class="mt-2 text-gray-600">Ask at entrance</p>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q3" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>A) You get into the park by going this way.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q3" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>B) It is more expensive to go here alone.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q3" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>C) You will have fun if you come with friends.</span>
+                        </label>
+                    </div>
+                    <button onclick="toggleHint(3)" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Ask AI Tutor</span>
+                    </button>
+                    <div id="hint-3" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-4">
+                    <div class="phone-screen mb-4 font-sans text-sm">
+                        <p><strong>Lynne</strong></p>
+                        <p>Kim's party starts at 8 p.m. but of course you don't finish work until 9. Shall we go together at 9.30? I'll pick you up.</p>
+                        <p><strong>Emma</strong></p>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q4" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>A) Emma knows that Lynne can't be at the party when it starts.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q4" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>B) Emma wants to go to the party a bit later than Lynne.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q4" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>C) Emma wants to go out with Lynne but not to the party.</span>
+                        </label>
+                    </div>
+                    <button onclick="toggleHint(4)" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Ask AI Tutor</span>
+                    </button>
+                    <div id="hint-4" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-5">
+                    <div class="border-2 border-black p-4 text-center bg-white mb-4 font-sans text-xl shadow-md transform -rotate-1">
+                        <p class="font-bold text-2xl mb-2">DAN'S ICE CREAMS</p>
+                        <p>Buy one, get one free!</p>
+                        <p class="text-sm mt-2">(Special offer 12 - 2 p.m. only)</p>
+                        <div class="text-4xl mt-2">🍦</div>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q5" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>A) The ice cream shop is open for only 2 hours.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q5" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>B) Two ice creams will cost the same as one.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q5" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>C) You can get free ice creams all afternoon.</span>
+                        </label>
+                    </div>
+                    <button onclick="toggleHint(5)" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Ask AI Tutor</span>
+                    </button>
+                    <div id="hint-5" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-6">
+                    <div class="phone-screen mb-4 font-sans text-sm">
+                        <p><strong>Anna,</strong></p>
+                        <p>Sorry you missed today's class. Don't forget about the history project we're working on together - the teacher wants it by Friday. Call me!</p>
+                        <p><strong>Sophie</strong></p>
+                    </div>
+                    <p class="font-bold mb-2 text-base">Why did Sophie write this message?</p>
+                    <div class="space-y-2 mb-4">
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q6" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>A) to check if Anna has completed her homework</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q6" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>B) to let Anna know what they did in class today</span>
+                        </label>
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                            <input type="radio" name="q6" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                            <span>C) to ask Anna to contact her about the homework</span>
+                        </label>
+                    </div>
+                    <button onclick="toggleHint(6)" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Ask AI Tutor</span>
+                    </button>
+                    <div id="hint-6" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2 -->
+        <section class="glass-panel p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-end mb-6 border-b pb-4">
+                <h2 class="text-3xl font-bold text-slate-800">Part 2</h2>
+                <span class="text-slate-500 font-semibold">Questions 7 - 13</span>
+            </div>
+            <p class="mb-6 font-semibold italic">For each question, choose the correct answer.</p>
+
+            <!-- Texts Container -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-base bg-white p-6 rounded-xl border">
+                <div>
+                    <h3 class="font-bold text-xl text-indigo-800 border-b-2 border-indigo-200 inline-block mb-3">Tasha</h3>
+                    <p>Last year I wrote for my college magazine, which I found really difficult, but I don't think it's hard to write a good blog. Mine is about things from daily life that make me laugh. My older brother also has a blog, but we're writing about different subjects. We don't discuss what we're planning, but we read each other's blogs sometimes. I like giving advice to people who write in asking for it - it's good to know I've helped.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl text-indigo-800 border-b-2 border-indigo-200 inline-block mb-3">Danni</h3>
+                    <p>I started writing my popular film blog because I love movies. I like it when readers send me articles by email about a film they've seen, and I put these on my blog for everyone to read. I'm still at college, so I'm careful about spending too long on my blog, which is difficult as writing well takes time. I don't think I'll write it for much longer. I'm busy, and it's time to do something new.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl text-indigo-800 border-b-2 border-indigo-200 inline-block mb-3">Chrissie</h3>
+                    <p>I began writing on a school magazine. I stopped after a few years, but I missed it, so I started my own - I'm still writing it now! The blog's new for me, and I write about daily life. I get ideas from friends or my sister when I can't decide what to write about - we always think of something interesting, sad or serious. At first, almost nobody visited my site, but now more do, I've had some lovely comments.</p>
+                </div>
+            </div>
+
+            <!-- Questions Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-indigo-100 text-indigo-900 border-b-2 border-indigo-200">
+                            <th class="p-3 w-1/2">Question</th>
+                            <th class="p-3 text-center">Tasha (A)</th>
+                            <th class="p-3 text-center">Danni (B)</th>
+                            <th class="p-3 text-center">Chrissie (C)</th>
+                            <th class="p-3 w-20">AI Tutor</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Generates Q7-13 rows -->
+                        <script>
+                            const part2Qs = [
+                                {id: 7, text: "7. Who writes both a magazine and a blog?"},
+                                {id: 8, text: "8. Who says that studying and writing a blog at the same time can be hard?"},
+                                {id: 9, text: "9. Who answers questions from other people who read her blog?"},
+                                {id: 10, text: "10. Who plans to stop writing her blog soon?"},
+                                {id: 11, text: "11. Who didn't have many people reading her blog in the beginning?"},
+                                {id: 12, text: "12. Who asks a member of her family to help her write her blog?"},
+                                {id: 13, text: "13. Who says writing a blog is easier than some other types of writing?"}
+                            ];
+                            part2Qs.forEach(q => {
+                                document.write(`
+                                    <tr id="q-container-${q.id}" class="hover:bg-slate-50 transition">
+                                        <td class="p-3 relative">
+                                            ${q.text}
+                                            <div id="hint-${q.id}" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-sm"></div>
+                                        </td>
+                                        <td class="p-3 text-center"><input type="radio" name="q${q.id}" value="A" class="w-5 h-5 text-indigo-600"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="q${q.id}" value="B" class="w-5 h-5 text-indigo-600"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="q${q.id}" value="C" class="w-5 h-5 text-indigo-600"></td>
+                                        <td class="p-3 text-center">
+                                            <button onclick="toggleHint(${q.id})" class="text-yellow-500 hover:text-yellow-600" title="Ask AI Tutor">
+                                                <svg class="w-6 h-6 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `);
+                            });
+                        </script>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PART 3 -->
+        <section class="glass-panel p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-end mb-6 border-b pb-4">
+                <h2 class="text-3xl font-bold text-slate-800">Part 3</h2>
+                <span class="text-slate-500 font-semibold">Questions 14 - 18</span>
+            </div>
+            <p class="mb-6 font-semibold italic">For each question, choose the correct answer.</p>
+
+            <div class="bg-white p-6 rounded-xl border mb-8 leading-relaxed">
+                <h3 class="text-2xl font-bold text-center mb-4">A family of dancers</h3>
+                <p class="mb-4">The women in the Watson family are all crazy about ballet. These days, Alice Watson gives ballet lessons, but for many years, she was a dancer with the National Ballet Company. Her mother, Hannah, also had a full-time job there, making costumes for the dancers.</p>
+                <p class="mb-4">Alice's daughter Demi started learning ballet as soon as she could walk. 'I never taught her,' says Alice, 'because she never let me.' Now aged sixteen, Demi is a member of the ballet company where her mother was the star dancer for many years.</p>
+                <p class="mb-4">Alice's husband, Jack, is an electrician. They met while he was working at a theatre where she was dancing and got married soon after. 'When Demi started dancing, the house was too small for her and Alice to practise in so I made the garage into a dance studio. Now the living room is nice and quiet when I'm watching television!' he says.</p>
+                <p class="mb-4">Last month, Demi was invited to dance in the ballet Swan Lake. Of course, Alice and Hannah were in the audience and even Jack was there, which made it very special for Demi. Jack says, 'I'm not that interested in ballet myself but it's fantastic seeing Demi taking her first steps with Alice's old company!' Demi was wearing a dress that Hannah made for Alice many years before.</p>
+                <p>'It was very exciting for all of us,' says Hannah. 'Demi's way of dancing is very like Alice's. I know I'm her grandmother, but I think she has a great future!'</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Q14 to 18 generated via script for clean HTML source -->
+                <script>
+                    const part3Qs = [
+                        {id: 14, text: "14. What is Alice Watson's job now?", options: {A: "dancer", B: "teacher", C: "dress-maker"}},
+                        {id: 15, text: "15. Demi had her first ballet lessons", options: {A: "at a very young age.", B: "at the National Ballet Company.", C: "from her mother."}},
+                        {id: 16, text: "16. Jack helped his wife and daughter by", options: {A: "moving to a larger house.", B: "letting them use the living room for dancing.", C: "making a place for them to practise in."}},
+                        {id: 17, text: "17. What was the best thing about the Swan Lake show for Demi?", options: {A: "It was her first show with the company.", B: "All her family were there.", C: "She was wearing a new dress."}},
+                        {id: 18, text: "18. Hannah says that Demi", options: {A: "will be a star one day.", B: "is her favourite granddaughter.", C: "dances better than Alice did."}}
+                    ];
+
+                    part3Qs.forEach(q => {
+                        document.write(`
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200" id="q-container-${q.id}">
+                                <p class="font-bold mb-3">${q.text}</p>
+                                <div class="space-y-2 mb-3">
+                                    <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                                        <input type="radio" name="q${q.id}" value="A" class="mt-1 w-4 h-4 text-indigo-600">
+                                        <span>A) ${q.options.A}</span>
+                                    </label>
+                                    <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                                        <input type="radio" name="q${q.id}" value="B" class="mt-1 w-4 h-4 text-indigo-600">
+                                        <span>B) ${q.options.B}</span>
+                                    </label>
+                                    <label class="flex items-start space-x-3 p-2 rounded hover:bg-indigo-50 cursor-pointer">
+                                        <input type="radio" name="q${q.id}" value="C" class="mt-1 w-4 h-4 text-indigo-600">
+                                        <span>C) ${q.options.C}</span>
+                                    </label>
+                                </div>
+                                <button onclick="toggleHint(${q.id})" class="flex items-center space-x-2 text-indigo-600 font-bold hover:text-indigo-800 transition">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                                    <span>Ask AI Tutor</span>
+                                </button>
+                                <div id="hint-${q.id}" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-base"></div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </section>
+
+        <!-- PART 4 -->
+        <section class="glass-panel p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-end mb-6 border-b pb-4">
+                <h2 class="text-3xl font-bold text-slate-800">Part 4</h2>
+                <span class="text-slate-500 font-semibold">Questions 19 - 24</span>
+            </div>
+            <p class="mb-6 font-semibold italic">For each question, choose the correct answer.</p>
+
+            <div class="bg-white p-6 rounded-xl border mb-6 leading-relaxed">
+                <h3 class="text-2xl font-bold text-center mb-4">William Perkin</h3>
+                <p>
+                    William Perkin was born in London in 1838. As a child he had many hobbies, including model making and photography. But it was the 
+                    <strong class="text-indigo-600 bg-indigo-50 px-2 rounded">(19) _____</strong> of chemistry that really interested him. At the age of 15, he went to college to study it.
+                </p>
+                <p class="mt-4">
+                    While he was there, he was <strong class="text-indigo-600 bg-indigo-50 px-2 rounded">(20) _____</strong> to make a medicine from coal. This didn't go well, but when he was working on the problem, he found a cheap 
+                    <strong class="text-indigo-600 bg-indigo-50 px-2 rounded">(21) _____</strong> to make the colour purple. At that <strong class="text-indigo-600 bg-indigo-50 px-2 rounded">(22) _____</strong> it was very expensive to make clothes in different colours. William knew he could make a business out of his new colour. Helped by his father and brother, William 
+                    <strong class="text-indigo-600 bg-indigo-50 px-2 rounded">(23) _____</strong> his own factory to make the colour. It sold well, and soon purple clothes 
+                    <strong class="text-indigo-600 bg-indigo-50 px-2 rounded">(24) _____</strong> very popular in England and the rest of the world.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <script>
+                    const part4Qs = [
+                        {id: 19, opts: ["class", "subject", "course"]},
+                        {id: 20, opts: ["thinking", "trying", "deciding"]},
+                        {id: 21, opts: ["way", "path", "plan"]},
+                        {id: 22, opts: ["day", "time", "hour"]},
+                        {id: 23, opts: ["brought", "turned", "opened"]},
+                        {id: 24, opts: ["began", "arrived", "became"]}
+                    ];
+                    part4Qs.forEach(q => {
+                        document.write(`
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200" id="q-container-${q.id}">
+                                <div class="flex justify-between items-center mb-2">
+                                    <strong class="text-lg">Blank (${q.id})</strong>
+                                    <button onclick="toggleHint(${q.id})" class="text-yellow-500 hover:text-yellow-600" title="Ask AI Tutor">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                                    </button>
+                                </div>
+                                <div class="flex space-x-4">
+                                    <label class="cursor-pointer flex items-center"><input type="radio" name="q${q.id}" value="A" class="mr-2 w-4 h-4 text-indigo-600"> A) ${q.opts[0]}</label>
+                                    <label class="cursor-pointer flex items-center"><input type="radio" name="q${q.id}" value="B" class="mr-2 w-4 h-4 text-indigo-600"> B) ${q.opts[1]}</label>
+                                    <label class="cursor-pointer flex items-center"><input type="radio" name="q${q.id}" value="C" class="mr-2 w-4 h-4 text-indigo-600"> C) ${q.opts[2]}</label>
+                                </div>
+                                <div id="hint-${q.id}" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-sm"></div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </section>
+
+        <!-- PART 5 -->
+        <section class="glass-panel p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-end mb-6 border-b pb-4">
+                <h2 class="text-3xl font-bold text-slate-800">Part 5</h2>
+                <span class="text-slate-500 font-semibold">Questions 25 - 30</span>
+            </div>
+            <p class="mb-6 font-semibold italic">For each question, write the correct answer. Write ONE word for each gap.</p>
+
+            <div class="bg-white p-6 rounded-xl border font-sans shadow-sm mb-6">
+                <div class="border-b pb-4 mb-4 grid grid-cols-6 gap-2 items-center">
+                    <span class="text-right text-gray-500 font-bold">From:</span>
+                    <span class="col-span-5 bg-gray-100 p-2 rounded">Maria</span>
+                    <span class="text-right text-gray-500 font-bold mt-2">To:</span>
+                    <span class="col-span-5 bg-gray-100 p-2 rounded mt-2">John</span>
+                </div>
+                <div class="text-lg leading-loose font-serif">
+                    <p>I hope <strong>(0) <span class="bg-gray-200 px-2 rounded">you</span></strong> are well. I'm having a great holiday here in Thailand. Our hotel is very nice and there are a lot of good restaurants near it.</p>
+                    
+                    <p class="mt-4 inline-block">Yesterday morning, we went to 
+                        <span class="inline-flex flex-col mx-1" id="q-container-25">
+                            <input type="text" id="q25" class="w-24 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none text-center bg-indigo-50/50" autocomplete="off">
+                            <button onclick="toggleHint(25)" class="text-xs text-indigo-600 hover:text-indigo-800 mt-1 font-bold">AI Hint</button>
+                        </span>
+                    lovely beach. We had to leave before lunch because it was very hot. We went to a party 
+                        <span class="inline-flex flex-col mx-1" id="q-container-26">
+                            <input type="text" id="q26" class="w-24 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none text-center bg-indigo-50/50" autocomplete="off">
+                            <button onclick="toggleHint(26)" class="text-xs text-indigo-600 hover:text-indigo-800 mt-1 font-bold">AI Hint</button>
+                        </span>
+                    the evening in the centre 
+                        <span class="inline-flex flex-col mx-1" id="q-container-27">
+                            <input type="text" id="q27" class="w-24 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none text-center bg-indigo-50/50" autocomplete="off">
+                            <button onclick="toggleHint(27)" class="text-xs text-indigo-600 hover:text-indigo-800 mt-1 font-bold">AI Hint</button>
+                        </span>
+                    the town. Everyone had a good time and we got back at midnight. Tomorrow, we want to 
+                        <span class="inline-flex flex-col mx-1" id="q-container-28">
+                            <input type="text" id="q28" class="w-24 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none text-center bg-indigo-50/50" autocomplete="off">
+                            <button onclick="toggleHint(28)" class="text-xs text-indigo-600 hover:text-indigo-800 mt-1 font-bold">AI Hint</button>
+                        </span>
+                    on a boat trip or 
+                        <span class="inline-flex flex-col mx-1" id="q-container-29">
+                            <input type="text" id="q29" class="w-24 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none text-center bg-indigo-50/50" autocomplete="off">
+                            <button onclick="toggleHint(29)" class="text-xs text-indigo-600 hover:text-indigo-800 mt-1 font-bold">AI Hint</button>
+                        </span>
+                    tennis.</p>
+
+                    <p class="mt-4 inline-block">I'll show you my photos 
+                        <span class="inline-flex flex-col mx-1" id="q-container-30">
+                            <input type="text" id="q30" class="w-24 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none text-center bg-indigo-50/50" autocomplete="off">
+                            <button onclick="toggleHint(30)" class="text-xs text-indigo-600 hover:text-indigo-800 mt-1 font-bold">AI Hint</button>
+                        </span>
+                    I get back.</p>
+
+                    <p class="mt-6">See you soon,<br><br>Maria</p>
+                </div>
+            </div>
+            
+            <!-- Dedicated Hint Box for Part 5 to prevent inline layout breaking -->
+            <div id="part5-hint-area" class="hidden bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 p-4 rounded-r-md mt-4 font-sans flex items-start space-x-3">
+                <svg class="w-6 h-6 text-yellow-500 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                <div>
+                    <strong class="block text-sm text-indigo-600 uppercase tracking-wide mb-1" id="part5-hint-title">AI Tutor Hint</strong>
+                    <span id="part5-hint-text" class="text-base"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 6 & 7 (Writing) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- PART 6 -->
+            <div class="glass-panel p-6 rounded-2xl flex flex-col h-full">
+                <div class="flex justify-between items-end mb-4 border-b pb-2">
+                    <h2 class="text-2xl font-bold text-slate-800">Part 6</h2>
+                    <span class="text-slate-500 font-semibold">Question 31</span>
+                </div>
+                <p class="mb-4">You want to go swimming on Saturday with your English friend, Toni. Write an email to Toni.</p>
+                <div class="bg-white p-4 rounded border text-sm mb-4">
+                    <strong>In your email:</strong>
+                    <ul class="list-disc list-inside mt-2 text-slate-700">
+                        <li>ask Toni to go swimming with you on Saturday</li>
+                        <li>say where you want to go swimming</li>
+                        <li>say how you will travel there.</li>
+                    </ul>
+                </div>
+                <p class="font-bold text-sm mb-2 text-slate-600">Write 25 words or more.</p>
+                <textarea class="w-full flex-grow p-4 border rounded shadow-inner resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans" placeholder="Write your email here..."></textarea>
+                <div class="mt-4 flex justify-between items-center">
+                    <button onclick="toggleHint(31)" class="flex items-center space-x-1 text-indigo-600 font-bold hover:text-indigo-800">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Check Rubric Hint</span>
+                    </button>
+                    <span class="text-xs text-gray-400 font-sans">Word count ignored for sample</span>
+                </div>
+                <div id="hint-31" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-sm font-sans"></div>
+            </div>
+
+            <!-- PART 7 -->
+            <div class="glass-panel p-6 rounded-2xl flex flex-col h-full">
+                <div class="flex justify-between items-end mb-4 border-b pb-2">
+                    <h2 class="text-2xl font-bold text-slate-800">Part 7</h2>
+                    <span class="text-slate-500 font-semibold">Question 32</span>
+                </div>
+                <p class="mb-4">Look at the three pictures. Write the story shown in the pictures.</p>
+                <div class="bg-gray-100 p-4 rounded border text-sm mb-4 text-center">
+                    <p class="italic text-gray-600 font-sans mb-2">(Image Descriptions for Sample Text)</p>
+                    <div class="flex justify-between space-x-2 text-xs font-sans">
+                        <div class="bg-white p-2 border rounded w-1/3 shadow-sm">1. A boy wakes up in bed, stretching and yawning.</div>
+                        <div class="bg-white p-2 border rounded w-1/3 shadow-sm">2. The boy looks inside his refrigerator, but it is completely empty.</div>
+                        <div class="bg-white p-2 border rounded w-1/3 shadow-sm">3. The boy is sitting at a cafe table eating breakfast while looking happy.</div>
+                    </div>
+                </div>
+                <p class="font-bold text-sm mb-2 text-slate-600">Write 35 words or more.</p>
+                <textarea class="w-full flex-grow p-4 border rounded shadow-inner resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans" placeholder="Write your story here..."></textarea>
+                <div class="mt-4 flex justify-between items-center">
+                    <button onclick="toggleHint(32)" class="flex items-center space-x-1 text-indigo-600 font-bold hover:text-indigo-800">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                        <span>Check Rubric Hint</span>
+                    </button>
+                    <span class="text-xs text-gray-400 font-sans">Word count ignored for sample</span>
+                </div>
+                <div id="hint-32" class="hint-box bg-indigo-50 text-indigo-900 border-l-4 border-indigo-500 rounded-r-md mt-2 text-sm font-sans"></div>
+            </div>
+        </section>
+
+        <!-- Evaluation Action -->
+        <div class="text-center mt-12 mb-8">
+            <button onclick="checkAnswers()" class="ai-gradient text-white text-xl font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300">
+                Check My Answers (Parts 1-5)
+            </button>
+            <p id="score-display" class="mt-6 text-2xl font-bold text-indigo-800 hidden"></p>
+        </div>
+
+    </main>
+
+    <!-- App Logic -->
+    <script>
+        // Database of hints and answers
+        const quizData = {
+            // Part 1
+            1: { ans: "B", hint: "Look closely at the phrase 'needs new tyres'. What does that imply about the current condition of some parts?" },
+            2: { ans: "C", hint: "Tim asks, 'Can you give me the money this afternoon'. What is a synonym phrase for 'give money back' today?" },
+            3: { ans: "B", hint: "The sign offers a discount for 'groups of 12 or more'. What happens if you don't meet that requirement (e.g., going alone)?" },
+            4: { ans: "A", hint: "Emma mentions that the party starts at 8, 'but of course you don't finish work until 9'. What does this tell you about her knowledge of Lynne's schedule?" },
+            5: { ans: "B", hint: "'Buy one, get one free' literally means two items for the price of one. Pay attention to the specific hours mentioned." },
+            6: { ans: "C", hint: "Sophie says 'the teacher wants it by Friday' and then commands 'Call me!'. Is she grading homework or wanting to collaborate?" },
+            // Part 2
+            7: { ans: "C", hint: "Scan the texts for someone who mentions a 'magazine' AND a 'blog' in their paragraph. Look closely at Chrissie." },
+            8: { ans: "B", hint: "Who mentions 'studying' (college) and finding it 'difficult' because 'writing well takes time'?" },
+            9: { ans: "A", hint: "Which writer talks about 'giving advice to people who write in asking for it'?" },
+            10: { ans: "B", hint: "Look for a phrase similar to 'stop writing'. Someone says 'I don't think I'll write it for much longer'." },
+            11: { ans: "C", hint: "Who mentions the past versus the present regarding visitors? Look for 'At first, almost nobody visited...'." },
+            12: { ans: "C", hint: "Scan for family members mentioned as helpers. Who says 'I get ideas from friends or my sister'?" },
+            13: { ans: "A", hint: "Who compares their blog to a 'college magazine' and says 'I don't think it's hard to write a good blog'?" },
+            // Part 3
+            14: { ans: "B", hint: "Look at the first paragraph. What does Alice Watson do 'these days'?" },
+            15: { ans: "A", hint: "Paragraph 2 states Demi started learning 'as soon as she could walk'. What age does that imply?" },
+            16: { ans: "C", hint: "In paragraph 3, what did Jack make out of the garage because the house was too small?" },
+            17: { ans: "B", hint: "Paragraph 4 says Alice, Hannah, and 'even Jack was there, which made it very special'. What does this refer to?" },
+            18: { ans: "A", hint: "Look at the final quote from Hannah. What does 'she has a great future' mean for a dancer?" },
+            // Part 4
+            19: { ans: "B", hint: "Chemistry is an area of study in school. Do we usually call it a class, a subject, or a course in this general context?" },
+            20: { ans: "B", hint: "He didn't succeed easily. Which verb collocates well with 'to make an effort' (_____ to make a medicine)?" },
+            21: { ans: "A", hint: "He found a method. Do we say 'found a cheap path', 'plan', or 'way' to make a colour?" },
+            22: { ans: "B", hint: "We are referring to a period in history. The phrase is 'At that _____'. Day, time, or hour?" },
+            23: { ans: "C", hint: "He started a business. Which verb fits: brought, turned, or opened his own factory?" },
+            24: { ans: "C", hint: "The status of the clothes changed to popular. Which verb indicates this change of state?" },
+            // Part 5 (Accepts arrays for multiple possible valid answers)
+            25: { ans: ["a", "this", "one"], hint: "You need a singular article or determiner here to describe 'lovely beach'." },
+            26: { ans: ["in", "during"], hint: "What preposition do we use before 'the evening', 'the morning', etc.?" },
+            27: { ans: ["of"], hint: "The phrase is 'the centre ____ the town'. It shows belonging or location." },
+            28: { ans: ["go"], hint: "What verb do we use for taking a trip? We usually '___ on a boat trip'." },
+            29: { ans: ["play", "watch"], hint: "What do you do with tennis? You can _____ it on a court." },
+            30: { ans: ["when", "after", "once"], hint: "This connects showing photos to the time of returning. Think of a time conjunction." },
+            // Part 6 & 7 (Writing hints)
+            31: { hint: "Grammar Check: Make sure you included all three bullet points. Did you use a greeting (Hi Toni) and a sign-off? Did you suggest a place and a mode of transport (e.g., 'by bus' or 'in my dad's car')?" },
+            32: { hint: "Grammar Check: Use consistent tenses (past or present). For example: 'One morning, a boy woke up feeling very hungry. He looked in the fridge but there was no food...'" }
+        };
+
+        // Function to toggle the AI Hint
+        function toggleHint(id) {
+            const hintData = quizData[id].hint;
+            
+            // Special handling for Part 5 (to use the separate hint box at the bottom)
+            if (id >= 25 && id <= 30) {
+                const hintArea = document.getElementById('part5-hint-area');
+                const hintText = document.getElementById('part5-hint-text');
+                const titleText = document.getElementById('part5-hint-title');
+                
+                hintText.innerHTML = `<strong>For blank (${id}):</strong> ` + hintData;
+                titleText.innerText = "AI Tutor Hint";
+                hintArea.classList.remove('hidden');
+                
+                // Highlight the input being hinted
+                for(let i=25; i<=30; i++) {
+                    document.getElementById(`q${i}`).classList.remove('ring-2', 'ring-yellow-400');
+                }
+                document.getElementById(`q${id}`).classList.add('ring-2', 'ring-yellow-400');
+                return;
+            }
+
+            // Normal handling for parts 1-4, 6-7
+            const hintBox = document.getElementById(`hint-${id}`);
+            if (hintBox.classList.contains('open')) {
+                hintBox.classList.remove('open');
+                setTimeout(() => hintBox.innerHTML = '', 300); // Clear after animation
+            } else {
+                hintBox.innerHTML = `<strong>💡 AI Tutor:</strong> ${hintData}`;
+                hintBox.classList.add('open');
+            }
+        }
+
+        // Function to check answers for Objective Questions (1-30)
+        function checkAnswers() {
+            let score = 0;
+            let total = 30;
+
+            // Reset backgrounds and styles
+            for (let i = 1; i <= 30; i++) {
+                const container = document.getElementById(`q-container-${i}`);
+                if (container) {
+                    container.classList.remove('bg-green-100', 'bg-red-100', 'border-green-400', 'border-red-400');
+                    container.classList.add('bg-slate-50', 'border-slate-200');
+                }
+            }
+
+            // Parts 1-4 (Radio Buttons)
+            for (let i = 1; i <= 24; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const container = document.getElementById(`q-container-${i}`);
+                
+                if (selected) {
+                    if (selected.value === quizData[i].ans) {
+                        score++;
+                        container.classList.replace('bg-slate-50', 'bg-green-100');
+                        container.classList.replace('border-slate-200', 'border-green-400');
+                    } else {
+                        container.classList.replace('bg-slate-50', 'bg-red-100');
+                        container.classList.replace('border-slate-200', 'border-red-400');
+                    }
+                } else {
+                    container.classList.replace('bg-slate-50', 'bg-red-100');
+                    container.classList.replace('border-slate-200', 'border-red-400');
+                }
+            }
+
+            // Part 5 (Text Inputs)
+            for (let i = 25; i <= 30; i++) {
+                const input = document.getElementById(`q${i}`);
+                const container = document.getElementById(`q-container-${i}`); // This is just the span wrapper
+                const userVal = input.value.trim().toLowerCase();
+                const validAnswers = quizData[i].ans; // Array of valid strings
+                
+                input.classList.remove('bg-green-200', 'bg-red-200', 'text-green-900', 'text-red-900');
+                
+                if (validAnswers.includes(userVal)) {
+                    score++;
+                    input.classList.add('bg-green-200', 'text-green-900');
+                } else {
+                    input.classList.add('bg-red-200', 'text-red-900');
+                }
+            }
+
+            // Display Score
+            const display = document.getElementById('score-display');
+            display.innerText = `You scored ${score} out of ${total} on the objective sections!`;
+            display.classList.remove('hidden');
+            display.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    </script>
+</body>
+</html>
